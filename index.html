@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMBU Scheduler — ตัวจัดตารางเวรเภสัชกรแอมบู</title>
+<meta name="theme-color" content="#f7efe5">
+<link rel="stylesheet" href="style.css">
+
+<!-- Favicons / PWA / iOS  (BEGIN FAVICONS) -->
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152x152.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f7efe5">
+<meta name="msapplication-TileColor" content="#f7efe5">
+<meta name="msapplication-config" content="browserconfig.xml">
+<!-- Favicons / PWA / iOS  (END FAVICONS) -->
+
+</head>
+<body>
+<header>
+  <h1>AMBU Scheduler</h1>
+  <div class="sub">ตัวจัดตารางเวรเภสัชกร (Mon–Fri)</div>
+</header>
+
+<section class="controls">
+  <div class="row">
+    <label>เลือกเดือน: <input id="monthPicker" type="month"></label>
+  </div>
+
+  <div class="flag-tools">
+    <div class="chip p" id="btnPickP">+ เพิ่มวันพาร์กินสัน</div>
+    <div class="chip c" id="btnPickCAPD">
+  CAPD</button>
+  <button id="btnPickHoliday" class="warn">วันหยุดพิเศษ</button>
+<!-->+ เพิ่มวัน CAPD</div>
+    <div id="flagPicker" class="flag-picker hidden">
+      <input type="date" id="flagDate">
+      <button id="btnAddFlag">เพิ่ม</button>
+      <button id="btnCancelFlag" class="ghost">ยกเลิก</button>
+    </div>
+  </div>
+
+  <details class="prevCounts">
+    <summary>ใส่จำนวนที่เคยอยู่มาแล้ว (เพื่อเกลี่ยเวร)</summary>
+    <div id="countsEditor"></div>
+  </details>
+
+  <details>
+    <summary>สีของแต่ละคน</summary>
+    <div id="colorEditor" class="color-editor"></div>
+  </details>
+
+  <div class="btn-row">
+    <button id="btnAuto">จัดอัตโนมัติ</button>
+    <button id="btnClearMonth">ล้างตารางเดือนนี้</button>
+    <button id="btnExportXLS">ส่งออก Excel</button>
+  </div>
+</section>
+
+<section id="legend"></section>
+
+<section id="gridWrap">
+  <div class="hint">คลิกหัววันเพื่อสลับ <span class="tag p">P</span> / <span class="tag c">CAPD</span> ได้ หรือใช้ปุ่มด้านบนเพื่อเพิ่มวันพิเศษ</div>
+  <div id="grid"></div>
+</section>
+
+<section>
+  <h2>สรุปจำนวนเวร</h2>
+  <div id="summary"></div>
+</section>
+
+<footer>
+  <div>© 2025 ภก.กันตพงศ์ วงศ์เอนกเกษม</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+<div id="dashboard" style="padding:20px"><h2>Dispatch Statistics</h2><div id="stats"></div></div>
